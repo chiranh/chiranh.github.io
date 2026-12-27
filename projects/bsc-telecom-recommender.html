@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Context-Aware Hybrid Recommender for Telecom (BSc Research) · Chiran Hewa Witharana</title>
+  <meta name="description" content="BSc research: Wide & Deep learning and Factorization Machines for context-aware telecom recommendations, published at IsAI-2021 (Springer LNAI).">
+  <meta property="og:title" content="Context-Aware Hybrid Recommender for Telecom (BSc Research)">
+  <meta property="og:description" content="BSc research: Wide & Deep learning and Factorization Machines for context-aware telecom recommendations, published at IsAI-2021 (Springer LNAI).">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=5">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="../index.html"><span class="brand__mark">CH</span><span>Chiran Hewa Witharana</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#academic">Academic</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle colour theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="article-hero">
+    <div class="container">
+      <a class="back" href="../index.html#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>All projects</a>
+      <div class="eyebrow">BSc Research · University of Kelaniya</div>
+      <h1>A context-aware hybrid recommender for telecommunication services</h1>
+      <p class="dek">Wide &amp; Deep learning and Factorization Machines for up-selling, and user-similarity collaborative filtering for cross-selling. The work was published at IsAI-2021 and won the department’s research excellence award.</p>
+      <div class="meta-row">
+        <div>Degree<b>BSc (Hons) Management &amp; IT</b></div>
+        <div>Period<b>Apr 2021 – Feb 2022</b></div>
+        <div>Publication<b>IsAI-2021 · Springer LNAI</b></div>
+        <div>Recognition<b>Research Excellence Award</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container article">
+    <article class="prose">
+      <div class="tldr">
+        <small>TL;DR</small>
+        <p>Fixed-line telecom providers were losing subscribers to mobile competitors, and each subscriber had very few interactions to learn from. I designed a context-aware hybrid recommender in which an optimised <strong>Wide &amp; Deep</strong> model outperformed traditional collaborative filtering in both accuracy and performance. It was delivered as an enterprise recommendation model for a national telecom provider.</p>
+      </div>
+
+      <h2>The problem</h2>
+      <p>Fixed-line operators face rising churn as customers move to mobile services. Personalised product recommendations help retain subscribers, but the domain is awkward for classic recommenders:</p>
+      <ul>
+        <li><strong>Sparse histories.</strong> Millions of subscribers, yet each one has only a handful of interactions with fixed-line products.</li>
+        <li><strong>Context matters.</strong> Purchase decisions depend on timing and on social and economic circumstances, not only on past behaviour.</li>
+        <li><strong>Two jobs.</strong> Up-selling (a better package) and cross-selling (an adjacent product) need different signals.</li>
+      </ul>
+
+      <h2>Approach</h2>
+      <figure>
+        <img src="../assets/img/bsc/architecture.png" alt="Architecture: data lake of user and service data feeds a hybrid recommender system, trained and evaluated in batches; recommendations pass business-rule filtering and are served to users via a web API." loading="lazy">
+        <figcaption>Solution architecture. Batch training and evaluation over a data lake, business-rule filtering, and serving through a web API.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li><strong>Subscriber profiling.</strong> Usage analysis and clustering (including hierarchical clustering on reduced, socio-economic feature sets) to understand segments and context.</li>
+        <li><strong>Up-selling model.</strong> An optimised <strong>Wide &amp; Deep</strong> network, combining memorisation of feature crosses with deep generalisation, compared against <strong>Factorization Machines</strong>.</li>
+        <li><strong>Cross-selling model.</strong> User-similarity collaborative filtering for adjacent products.</li>
+        <li><strong>Serving.</strong> Batch training and evaluation, business-rule filtering, and a web API delivering personalised recommendations.</li>
+      </ol>
+
+      <h2>Results &amp; impact</h2>
+      <ul>
+        <li>The optimised Wide &amp; Deep model <strong>outperformed traditional collaborative filtering</strong> in both accuracy and performance.</li>
+        <li>Delivered as an <strong>enterprise product-recommendation model</strong> for a national fixed-line telecom provider.</li>
+        <li>Published as <em>“Wide and Deep Learning for Enhancing Context-Aware Recommender Systems in the Telecommunication Industry”</em> in the post-proceedings of <strong>AI of and for Business, JSAI International Symposia on AI 2021 (IsAI-2021)</strong>, Keio University, Japan (Springer, LNAI).</li>
+        <li>Awarded <strong>Outstanding Final Year Research Project in Information Technology</strong> by the Department of Industrial Management, University of Kelaniya (2022).</li>
+      </ul>
+
+      <h2>Looking back</h2>
+      <p>This project started a line of work that my MSc picked up four years later. The questions are the same (personalisation with sparse, sensitive data), but the MSc added a hard constraint: the data is not allowed to leave its silo.</p>
+    </article>
+
+    <aside class="aside">
+      <div class="card">
+        <h4>At a glance</h4>
+        <dl>
+          <div><dt>Supervisors</dt><dd>Dr. Chathura Rajapaksha, Mr. Dinesh Asanka</dd></div>
+          <div><dt>Domain</dt><dd>Fixed-line telecommunications</dd></div>
+          <div><dt>Models</dt><dd>Wide &amp; Deep, Factorization Machines, user-based CF</dd></div>
+        </dl>
+      </div>
+      <div class="card">
+        <h4>Stack</h4>
+        <ul class="chips">
+          <li class="chip">Python</li><li class="chip">TensorFlow</li><li class="chip">PyTorch</li><li class="chip">Pandas</li>
+          <li class="chip">scikit-learn</li><li class="chip">Azure ML</li><li class="chip">Jupyter</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Evidence</h4>
+        <ul class="links">
+          <li><a href="https://github.com/cmadusankahw/leve-4-research-hybrid-recommender-for-fixed-line-telco" target="_blank" rel="noopener">Research notebooks on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7043241616920256512/" target="_blank" rel="noopener">Research award announcement <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <section class="next-read">
+    <div class="container">
+      <div class="eyebrow">Keep reading</div>
+      <div class="projects">
+        <a class="card project" href="agent-skill-toolkit.html"><div class="project__body"><div class="project__cat">Agentic Development</div><h3>A modular skill framework for AI coding agents</h3><p>~100 skills across dbt, Looker and Airflow, shipped through one shared toolkit.</p><span class="project__more">Read case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></div></a>
+        <a class="card project" href="agent-evaluation.html"><div class="project__body"><div class="project__cat">AI Engineering</div><h3>Evaluating AI coding agents and skills</h3><p>Lint, policy checks, LLM judges and a measured Skill Lift gate.</p><span class="project__more">Read case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></div></a>
+        <a class="card project" href="agent-telemetry.html"><div class="project__body"><div class="project__cat">AI Platform</div><h3>Observability for AI coding agents</h3><p>An MCP server that records agent sessions as OpenTelemetry traces in BigQuery.</p><span class="project__more">Read case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></div></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© <span data-year>2026</span> Chiran Hewa Witharana</span>
+    <div class="footer__links">
+      <a href="https://nl.linkedin.com/in/chiran-hewawitharana" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/chiranh" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js?v=3" defer></script>
+</body>
+</html>

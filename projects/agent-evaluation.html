@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluating AI Coding Agents and Skills · Chiran Hewa Witharana</title>
+  <meta name="description" content="A layered evaluation framework for AI agents and skills: static lint, deterministic policy checks, LLM-as-judge and a measured Skill Lift gate.">
+  <meta property="og:title" content="Evaluating AI Coding Agents and Skills">
+  <meta property="og:description" content="A layered evaluation framework for AI agents and skills: static lint, deterministic policy checks, LLM-as-judge and a measured Skill Lift gate.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=5">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="../index.html"><span class="brand__mark">CH</span><span>Chiran Hewa Witharana</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#academic">Academic</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle colour theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="article-hero">
+    <div class="container">
+      <a class="back" href="../index.html#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>All projects</a>
+      <div class="eyebrow">AI Engineering · Coolblue</div>
+      <h1>Does this skill actually make the agent better? Evaluating AI agents and skills</h1>
+      <p class="dek">A layered evaluation framework for coding agents and agent skills. Cheap deterministic checks block bad changes, LLM judges advise, and one measured number decides: Skill Lift.</p>
+      <div class="meta-row">
+        <div>Period<b>Mar – Dec 2026</b></div>
+        <div>My role<b>Designed &amp; built</b></div>
+        <div>Versions<b>v1 evaluator · v2 gated pipeline</b></div>
+        <div>Tests<b>~100 automated</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container article">
+    <article class="prose">
+      <div class="tldr">
+        <small>TL;DR</small>
+        <p>As skills and agent instructions multiplied, we needed evidence, not vibes, that a change helps. I built a three-layer evaluator (lint → policy → LLM-as-judge) and then evolved it into a <strong>three-gate pipeline</strong>. Its core rule: only checks that are rule-based <em>and</em> free of false alarms may block. The one exception is a measured quality bar, a <strong>Skill Lift of at least +0.05</strong>.</p>
+      </div>
+
+      <h2>The problem</h2>
+      <p>Agent skills are code that is executed by a probabilistic model. A well-meaning edit can make an agent slower, more expensive or simply wrong, and review alone can’t tell. Off-the-shelf evaluators each cover a slice: security scanning, structure, or judging outputs. None of them answers the question that matters to a platform team: <strong>does the agent do the job better <em>with</em> this skill than without it?</strong></p>
+
+      <h2>v1 · A three-layer evaluator</h2>
+      <ol class="steps">
+        <li><strong>Static lint.</strong> 23 rules over frontmatter, structure and naming for agents, skills and instruction files. It runs in seconds and catches the cheap mistakes.</li>
+        <li><strong>Deterministic policy validator.</strong> A per-agent policy file declares allowed and prohibited tools and MCP servers, iteration and tool-call budgets, required steps (in order), prohibited actions, required outputs and timeouts. It is checked against <a href="agent-telemetry.html">execution traces from telemetry</a>.</li>
+        <li><strong>LLM-as-judge.</strong> Judges score accuracy, compliance, completeness, efficiency and communication with a weighted rubric, and the policy results are fed into the prompt. A failed policy overrides any judge score.</li>
+      </ol>
+      <p>Helper agents draft policies and scenarios, and an improve-and-rerun loop closes the feedback cycle.</p>
+
+      <h2>v2 · Three gates</h2>
+      <p>v1 showed that LLM judges are useful advisers but poor gatekeepers. v2 reorganised the checks by <em>where</em> they run and <em>whether they may block</em>:</p>
+      <ul>
+        <li><strong>Gate 1: laptop.</strong> Pre-commit validation and secret, static and hidden-Unicode scanning (blocking). Prompt-injection, exfiltration and PII scans (advisory). Then a live A/B run: the agent executes every test case several times <strong>with and without</strong> the skill, and judges score security, correctness, discoverability, effectiveness and efficiency.</li>
+        <li><strong>Gate 2: pull-request CI.</strong> Re-verifies the recorded evidence without calling a model.</li>
+        <li><strong>Gate 3: post-release.</strong> Scheduled scoring from real-use telemetry.</li>
+      </ul>
+      <p><strong>Skill Lift</strong> is the agent’s score with the skill minus its score without it, on a −1 to +1 scale. A lift of +0.05 or more passes, which is the band where the difference exceeds run-to-run noise. A lift of −0.10 or less means the skill makes the agent worse.</p>
+
+      <h3>Design decisions</h3>
+      <ul>
+        <li><strong>Reproducible by construction.</strong> Everything runs in one Docker image whose tag is a hash of all pinned tool versions and the code, so a laptop result equals a CI result.</li>
+        <li><strong>Wrap, don’t rebuild.</strong> Proven open-source scanners and evaluators are composed rather than reimplemented. The only patch routes judges through the agent CLI, so no separate API key is needed.</li>
+        <li><strong>Test what users install.</strong> Skills are staged with the production sync code from the <a href="agent-skill-toolkit.html">skill toolkit</a>.</li>
+        <li><strong>Pay for live runs once.</strong> An evidence file records the run id, a result hash and file fingerprints. CI verifies it for free, and only a real change triggers a new paid run.</li>
+      </ul>
+
+      <h2>Impact</h2>
+      <div class="callout-grid">
+        <div class="kpi"><b>3</b><span>layers in v1: lint, policy, judge</span></div>
+        <div class="kpi"><b>+0.05</b><span>minimum Skill Lift to pass</span></div>
+        <div class="kpi"><b>~100</b><span>automated tests, v1.0 released Dec 2026</span></div>
+      </div>
+      <ul>
+        <li>Skill authors get a markdown report explaining every failed check, which they can reach through an agent workflow, a pre-commit hook or the CLI.</li>
+        <li>Early pilots produced measurable lifts, which turns “is this skill good?” into a number the team can discuss.</li>
+      </ul>
+
+      <h2>Lessons</h2>
+      <ul>
+        <li><strong>Block on rules, advise on judgement.</strong> LLM judges are great reviewers and poor gatekeepers.</li>
+        <li><strong>Always compare against the agent without the skill.</strong> An absolute score says little on its own.</li>
+        <li><strong>Make expensive evidence reusable</strong> so CI stays fast and free.</li>
+      </ul>
+    </article>
+
+    <aside class="aside">
+      <div class="card">
+        <h4>At a glance</h4>
+        <dl>
+          <div><dt>Evaluates</dt><dd>Agents, skills, agent and instruction files</dd></div>
+          <div><dt>Agents under test</dt><dd>Claude Code, GitHub Copilot</dd></div>
+          <div><dt>Status</dt><dd>Gate 1 released (v1.0); Gates 2–3 designed</dd></div>
+        </dl>
+      </div>
+      <div class="card">
+        <h4>Stack</h4>
+        <ul class="chips">
+          <li class="chip">Python</li><li class="chip">Docker</li><li class="chip">LLM-as-judge</li><li class="chip">Claude Code</li>
+          <li class="chip">GitHub Copilot</li><li class="chip">Vertex AI embeddings</li><li class="chip">Semgrep</li><li class="chip">Gitleaks</li>
+          <li class="chip">pre-commit</li><li class="chip">Docusaurus</li><li class="chip">pytest</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Related</h4>
+        <ul class="links">
+          <li><a href="agent-telemetry.html">Agent telemetry →</a></li>
+          <li><a href="agent-skill-toolkit.html">Modular skill framework →</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <section class="next-read">
+    <div class="container">
+      <div class="eyebrow">Keep reading</div>
+      <div class="projects">
+        <a class="card project" href="agent-telemetry.html"><div class="project__body"><div class="project__cat">AI Platform</div><h3>Observability for AI coding agents</h3><p>An MCP server that records agent sessions as OpenTelemetry traces in BigQuery.</p><span class="project__more">Read case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></div></a>
+        <a class="card project" href="data-platform.html"><div class="project__body"><div class="project__cat">Data Platform</div><h3>Running a self-service platform for many dbt teams</h3><p>IaC, orchestration, cost data products and an AI-enabled dev container.</p><span class="project__more">Read case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></div></a>
+        <a class="card project" href="msc-federated-recommendations.html"><div class="project__body"><div class="project__cat">MSc Research</div><h3>Privacy-preserving federated recommendations</h3><p>Five markets, one model, no shared data, and a measured look at what still leaks.</p><span class="project__more">Read case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></div></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© <span data-year>2026</span> Chiran Hewa Witharana</span>
+    <div class="footer__links">
+      <a href="https://nl.linkedin.com/in/chiran-hewawitharana" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/chiranh" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js?v=3" defer></script>
+</body>
+</html>
